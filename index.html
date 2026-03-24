@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Instagram Directory</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --border: rgba(255,255,255,0.07);
+      --text: #f0ede8;
+      --text-muted: #888;
+      --accent: #e8d5b0;
+      --accent2: #c4a882;
+      --pill-active-bg: #f0ede8;
+      --pill-active-text: #0e0e0e;
+      --card-hover: #202020;
+      --insta-grad: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 48px 40px 32px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(14,14,14,0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo-area h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--accent);
+    }
+
+    .logo-area p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .count-badge {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── SEARCH ── */
+    .search-wrap {
+      position: relative;
+      max-width: 360px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 15px;
+    }
+
+    #searchInput {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 10px 14px 10px 40px;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #searchInput::placeholder { color: var(--text-muted); }
+    #searchInput:focus { border-color: var(--accent2); }
+
+    /* ── FILTER PILLS ── */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pill {
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .pill:hover { border-color: var(--accent2); color: var(--accent); }
+
+    .pill.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+      font-weight: 500;
+    }
+
+    .divider-pill {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      padding: 40px 40px 80px;
+    }
+
+    /* ── SECTION ── */
+    .category-section {
+      margin-bottom: 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .section-count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin: 20px 0 12px;
+    }
+
+    /* ── CARDS ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: var(--insta-grad);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 0;
+    }
+
+    .card:hover {
+      border-color: rgba(255,255,255,0.15);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .card:hover::before { opacity: 0.04; }
+
+    .card > * { position: relative; z-index: 1; }
+
+    /* profile row */
+    .card-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: var(--surface2);
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: var(--insta-grad);
+      z-index: -1;
+      opacity: 0.8;
+    }
+
+    .avatar-placeholder {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-family: 'DM Serif Display', serif;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    .card-name-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-country {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .brand-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .market-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    .market-tag.domestic {
+      background: rgba(232, 213, 176, 0.1);
+      color: var(--accent2);
+      border: 1px solid rgba(232, 213, 176, 0.2);
+    }
+
+    .market-tag.global {
+      background: rgba(100, 160, 220, 0.08);
+      color: #7ab8e8;
+      border: 1px solid rgba(100, 160, 220, 0.15);
+    }
+
+    .insta-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      text-decoration: none;
+      transition: all 0.18s;
+      cursor: pointer;
+    }
+
+    .insta-btn:hover {
+      border-color: #ee2a7b;
+      color: #ee2a7b;
+      background: rgba(238, 42, 123, 0.06);
+    }
+
+    .insta-btn svg { width: 12px; height: 12px; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state .emoji { font-size: 36px; margin-bottom: 12px; }
+    .empty-state p { font-size: 15px; }
+
+    /* ── HIDDEN ── */
+    .hidden { display: none !important; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    @media (max-width: 600px) {
+      header { padding: 28px 20px 20px; }
+      main { padding: 28px 20px 60px; }
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .header-top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo-area">
+      <h1>Brand Instagram<br><em>Directory</em></h1>
+      <p>카테고리별 국내·해외 브랜드 인스타그램 모음</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
+      <span class="count-badge" id="totalCount">100 Brands</span>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="브랜드 이름 검색..." />
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">카테고리</span>
+    <button class="pill active" data-filter-type="category" data-value="all">전체</button>
+    <button class="pill" data-filter-type="category" data-value="패션">패션</button>
+    <button class="pill" data-filter-type="category" data-value="뷰티">뷰티</button>
+    <button class="pill" data-filter-type="category" data-value="가전제품">가전제품</button>
+    <button class="pill" data-filter-type="category" data-value="F&B">F&B</button>
+    <button class="pill" data-filter-type="category" data-value="통신">통신</button>
+    <div class="divider-pill"></div>
+    <span class="filter-label">구분</span>
+    <button class="pill active" data-filter-type="market" data-value="all">전체</button>
+    <button class="pill" data-filter-type="market" data-value="국내">국내</button>
+    <button class="pill" data-filter-type="market" data-value="해외">해외</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<script>
+const brands = [
+  { category:"패션", market:"국내", name:"MUSINSA STANDARD", country:"Korea", description:"무신사 베이직 패션 브랜드", instagram:"https://www.instagram.com/musinsa_standard/", handle:"musinsa_standard" },
+  { category:"패션", market:"국내", name:"8seconds", country:"Korea", description:"삼성물산 캐주얼 SPA 브랜드", instagram:"https://www.instagram.com/8seconds_official/", handle:"8seconds_official" },
+  { category:"패션", market:"국내", name:"Matin Kim", country:"Korea", description:"감도 높은 여성 패션 브랜드", instagram:"https://www.instagram.com/matinkim_magazine/", handle:"matinkim_magazine" },
+  { category:"패션", market:"국내", name:"Andersson Bell", country:"Korea", description:"컨템포러리 디자이너 브랜드", instagram:"https://www.instagram.com/adsb_anderssonbell/", handle:"adsb_anderssonbell" },
+  { category:"패션", market:"국내", name:"thisisneverthat", country:"Korea", description:"스트리트 기반 패션 브랜드", instagram:"https://www.instagram.com/thisisneverthat/", handle:"thisisneverthat" },
+  { category:"패션", market:"국내", name:"emis", country:"Korea", description:"라이프스타일 감성 패션 브랜드", instagram:"https://www.instagram.com/emis_official2017/", handle:"emis_official2017" },
+  { category:"패션", market:"국내", name:"Covernat", country:"Korea", description:"캐주얼·스트리트 패션 브랜드", instagram:"https://www.instagram.com/covernat_/", handle:"covernat_" },
+  { category:"패션", market:"국내", name:"Marithe Francois Girbaud", country:"Korea", description:"국내에서 강세인 캐주얼 패션 라인", instagram:"https://www.instagram.com/marithe_kr/", handle:"marithe_kr" },
+  { category:"패션", market:"국내", name:"STAND OIL", country:"Korea", description:"가방 중심 패션 액세서리 브랜드", instagram:"https://www.instagram.com/standoil/", handle:"standoil" },
+  { category:"패션", market:"국내", name:"RECTO", country:"Korea", description:"미니멀 컨템포러리 브랜드", instagram:"https://www.instagram.com/recto_official/", handle:"recto_official" },
+  { category:"패션", market:"해외", name:"ZARA", country:"Spain", description:"글로벌 SPA 패션 브랜드", instagram:"https://www.instagram.com/zara/", handle:"zara" },
+  { category:"패션", market:"해외", name:"H&M", country:"Sweden", description:"글로벌 패스트패션 브랜드", instagram:"https://www.instagram.com/hm/", handle:"hm" },
+  { category:"패션", market:"해외", name:"UNIQLO", country:"Japan", description:"기능성 베이직 의류 브랜드", instagram:"https://www.instagram.com/uniqlo/", handle:"uniqlo" },
+  { category:"패션", market:"해외", name:"Nike", country:"USA", description:"스포츠웨어 대표 브랜드", instagram:"https://www.instagram.com/nike/", handle:"nike" },
+  { category:"패션", market:"해외", name:"Adidas", country:"Germany", description:"글로벌 스포츠 패션 브랜드", instagram:"https://www.instagram.com/adidas/", handle:"adidas" },
+  { category:"패션", market:"해외", name:"Jacquemus", country:"France", description:"비주얼 브랜딩이 강한 디자이너 브랜드", instagram:"https://www.instagram.com/jacquemus/", handle:"jacquemus" },
+  { category:"패션", market:"해외", name:"SKIMS", country:"USA", description:"보정·라운지웨어 중심 브랜드", instagram:"https://www.instagram.com/skims/", handle:"skims" },
+  { category:"패션", market:"해외", name:"Aritzia", country:"Canada", description:"여성 패션 중심 라이프스타일 브랜드", instagram:"https://www.instagram.com/aritzia/", handle:"aritzia" },
+  { category:"패션", market:"해외", name:"Miu Miu", country:"Italy", description:"럭셔리 패션 하우스", instagram:"https://www.instagram.com/miumiu/", handle:"miumiu" },
+  { category:"패션", market:"해외", name:"Loewe", country:"Spain", description:"하이엔드 패션·가죽 브랜드", instagram:"https://www.instagram.com/loewe/", handle:"loewe" },
+  { category:"뷰티", market:"국내", name:"Innisfree", country:"Korea", description:"자연주의 기반 뷰티 브랜드", instagram:"https://www.instagram.com/innisfreeofficial/", handle:"innisfreeofficial" },
+  { category:"뷰티", market:"국내", name:"Laneige", country:"Korea", description:"글로벌 K-뷰티 스킨케어 브랜드", instagram:"https://www.instagram.com/laneige_kr/", handle:"laneige_kr" },
+  { category:"뷰티", market:"국내", name:"HERA", country:"Korea", description:"프리미엄 뷰티 브랜드", instagram:"https://www.instagram.com/herabeauty_official/", handle:"herabeauty_official" },
+  { category:"뷰티", market:"국내", name:"AESTURA", country:"Korea", description:"더마 기반 스킨케어 브랜드", instagram:"https://www.instagram.com/aestura.official/", handle:"aestura.official" },
+  { category:"뷰티", market:"국내", name:"Torriden", country:"Korea", description:"수분 라인 중심 스킨케어 브랜드", instagram:"https://www.instagram.com/torriden_official/", handle:"torriden_official" },
+  { category:"뷰티", market:"국내", name:"rom&nd", country:"Korea", description:"색조 중심 K-뷰티 브랜드", instagram:"https://www.instagram.com/romandyou/", handle:"romandyou" },
+  { category:"뷰티", market:"국내", name:"CLIO", country:"Korea", description:"색조·베이스 강점 브랜드", instagram:"https://www.instagram.com/clio_official/", handle:"clio_official" },
+  { category:"뷰티", market:"국내", name:"dasique", country:"Korea", description:"감성 비주얼 중심 메이크업 브랜드", instagram:"https://www.instagram.com/dasique_official/", handle:"dasique_official" },
+  { category:"뷰티", market:"국내", name:"fwee", country:"Korea", description:"비주얼 중심 트렌디 메이크업 브랜드", instagram:"https://www.instagram.com/fwee_makeup/", handle:"fwee_makeup" },
+  { category:"뷰티", market:"국내", name:"Dr.G", country:"Korea", description:"더마 스킨케어 브랜드", instagram:"https://www.instagram.com/dr.g_official/", handle:"dr.g_official" },
+  { category:"뷰티", market:"해외", name:"Rhode", country:"USA", description:"스킨케어 중심 뷰티 브랜드", instagram:"https://www.instagram.com/rhode/", handle:"rhode" },
+  { category:"뷰티", market:"해외", name:"Glossier", country:"USA", description:"밀레니얼·Gen Z 타깃 뷰티 브랜드", instagram:"https://www.instagram.com/glossier/", handle:"glossier" },
+  { category:"뷰티", market:"해외", name:"Rare Beauty", country:"USA", description:"셀럽 파운더 기반 뷰티 브랜드", instagram:"https://www.instagram.com/rarebeauty/", handle:"rarebeauty" },
+  { category:"뷰티", market:"해외", name:"Fenty Beauty", country:"USA", description:"포용성 메시지가 강한 뷰티 브랜드", instagram:"https://www.instagram.com/fentybeauty/", handle:"fentybeauty" },
+  { category:"뷰티", market:"해외", name:"Dior Beauty", country:"France", description:"럭셔리 뷰티 브랜드", instagram:"https://www.instagram.com/diorbeauty/", handle:"diorbeauty" },
+  { category:"뷰티", market:"해외", name:"Charlotte Tilbury", country:"UK", description:"아티스트 기반 메이크업 브랜드", instagram:"https://www.instagram.com/charlottetilbury/", handle:"charlottetilbury" },
+  { category:"뷰티", market:"해외", name:"The Ordinary", country:"Canada", description:"성분 중심 스킨케어 브랜드", instagram:"https://www.instagram.com/theordinary/", handle:"theordinary" },
+  { category:"뷰티", market:"해외", name:"Summer Fridays", country:"USA", description:"클린·감성형 스킨케어 브랜드", instagram:"https://www.instagram.com/summerfridays/", handle:"summerfridays" },
+  { category:"뷰티", market:"해외", name:"Kylie Cosmetics", country:"USA", description:"셀럽 기반 색조 브랜드", instagram:"https://www.instagram.com/kyliecosmetics/", handle:"kyliecosmetics" },
+  { category:"뷰티", market:"해외", name:"e.l.f. Cosmetics", country:"USA", description:"가성비 중심 글로벌 뷰티 브랜드", instagram:"https://www.instagram.com/elfcosmetics/", handle:"elfcosmetics" },
+  { category:"가전제품", market:"국내", name:"Samsung", country:"Korea", description:"종합 전자·가전 브랜드", instagram:"https://www.instagram.com/samsung/", handle:"samsung" },
+  { category:"가전제품", market:"국내", name:"LG Electronics", country:"Korea", description:"종합 생활가전 브랜드", instagram:"https://www.instagram.com/lgelectronics_kr/", handle:"lgelectronics_kr" },
+  { category:"가전제품", market:"국내", name:"Coway", country:"Korea", description:"정수기·공기청정기 브랜드", instagram:"https://www.instagram.com/coway.kr/", handle:"coway.kr" },
+  { category:"가전제품", market:"국내", name:"Winia", country:"Korea", description:"생활가전 브랜드", instagram:"https://www.instagram.com/winia.story/", handle:"winia.story" },
+  { category:"가전제품", market:"국내", name:"CUCHEN", country:"Korea", description:"주방가전 중심 브랜드", instagram:"https://www.instagram.com/cuchen_kr/", handle:"cuchen_kr" },
+  { category:"가전제품", market:"국내", name:"NUC", country:"Korea", description:"건강주방가전 브랜드", instagram:"https://www.instagram.com/nuc_official/", handle:"nuc_official" },
+  { category:"가전제품", market:"국내", name:"Balmuda Korea", country:"Korea", description:"프리미엄 소형가전 국내 운영 계정", instagram:"https://www.instagram.com/balmuda_korea/", handle:"balmuda_korea" },
+  { category:"가전제품", market:"국내", name:"Minix", country:"Korea", description:"소형 생활가전 브랜드", instagram:"https://www.instagram.com/minix_official/", handle:"minix_official" },
+  { category:"가전제품", market:"국내", name:"Hurom", country:"Korea", description:"건강가전·주서 브랜드", instagram:"https://www.instagram.com/hurom_official/", handle:"hurom_official" },
+  { category:"가전제품", market:"국내", name:"LocknLock", country:"Korea", description:"주방·생활용품 기반 라이프스타일 브랜드", instagram:"https://www.instagram.com/locknlock_korea/", handle:"locknlock_korea" },
+  { category:"가전제품", market:"해외", name:"Apple", country:"USA", description:"글로벌 전자기기 브랜드", instagram:"https://www.instagram.com/apple/", handle:"apple" },
+  { category:"가전제품", market:"해외", name:"Dyson", country:"UK", description:"프리미엄 생활가전 브랜드", instagram:"https://www.instagram.com/dyson/", handle:"dyson" },
+  { category:"가전제품", market:"해외", name:"Sony", country:"Japan", description:"전자·엔터테인먼트 기기 브랜드", instagram:"https://www.instagram.com/sony/", handle:"sony" },
+  { category:"가전제품", market:"해외", name:"Philips", country:"Netherlands", description:"생활·헬스케어 가전 브랜드", instagram:"https://www.instagram.com/philips/", handle:"philips" },
+  { category:"가전제품", market:"해외", name:"Panasonic", country:"Japan", description:"종합 전자·생활가전 브랜드", instagram:"https://www.instagram.com/panasonic/", handle:"panasonic" },
+  { category:"가전제품", market:"해외", name:"Bosch Home", country:"Germany", description:"프리미엄 주방·생활가전 브랜드", instagram:"https://www.instagram.com/boschhome/", handle:"boschhome" },
+  { category:"가전제품", market:"해외", name:"Xiaomi", country:"China", description:"스마트 디바이스·가전 브랜드", instagram:"https://www.instagram.com/xiaomi.global/", handle:"xiaomi.global" },
+  { category:"가전제품", market:"해외", name:"Miele", country:"Germany", description:"하이엔드 가전 브랜드", instagram:"https://www.instagram.com/miele_com/", handle:"miele_com" },
+  { category:"가전제품", market:"해외", name:"Shark", country:"USA", description:"청소가전 중심 브랜드", instagram:"https://www.instagram.com/sharkhome/", handle:"sharkhome" },
+  { category:"가전제품", market:"해외", name:"KitchenAid", country:"USA", description:"주방가전 대표 브랜드", instagram:"https://www.instagram.com/kitchenaidusa/", handle:"kitchenaidusa" },
+  { category:"F&B", market:"국내", name:"bibigo", country:"Korea", description:"K-푸드 대표 식품 브랜드", instagram:"https://www.instagram.com/bibigo.official/", handle:"bibigo.official" },
+  { category:"F&B", market:"국내", name:"Binggrae", country:"Korea", description:"유제품·빙과 중심 식품 브랜드", instagram:"https://www.instagram.com/binggraekorea/", handle:"binggraekorea" },
+  { category:"F&B", market:"국내", name:"Ottogi", country:"Korea", description:"가정간편식·소스 중심 브랜드", instagram:"https://www.instagram.com/ottogi.official/", handle:"ottogi.official" },
+  { category:"F&B", market:"국내", name:"Nongshim", country:"Korea", description:"라면·스낵 중심 식품 브랜드", instagram:"https://www.instagram.com/nongshim/", handle:"nongshim" },
+  { category:"F&B", market:"국내", name:"Samyang Foods", country:"Korea", description:"면류·불닭 브랜드 운영사", instagram:"https://www.instagram.com/samyangfoods/", handle:"samyangfoods" },
+  { category:"F&B", market:"국내", name:"Seoul Milk", country:"Korea", description:"유제품 중심 브랜드", instagram:"https://www.instagram.com/seoulmilk_official/", handle:"seoulmilk_official" },
+  { category:"F&B", market:"국내", name:"Maksim TOP", country:"Korea", description:"RTD 커피 브랜드", instagram:"https://www.instagram.com/maximtop_official/", handle:"maximtop_official" },
+  { category:"F&B", market:"국내", name:"Baekmidang", country:"Korea", description:"프리미엄 디저트·유제품 브랜드", instagram:"https://www.instagram.com/baekmidang_official/", handle:"baekmidang_official" },
+  { category:"F&B", market:"국내", name:"Paris Baguette Korea", country:"Korea", description:"베이커리 프랜차이즈 브랜드", instagram:"https://www.instagram.com/parisbaguette_kr/", handle:"parisbaguette_kr" },
+  { category:"F&B", market:"국내", name:"EDIYA COFFEE", country:"Korea", description:"국내 커피 프랜차이즈 브랜드", instagram:"https://www.instagram.com/ediya.coffee/", handle:"ediya.coffee" },
+  { category:"F&B", market:"해외", name:"Coca-Cola", country:"USA", description:"글로벌 음료 브랜드", instagram:"https://www.instagram.com/cocacola/", handle:"cocacola" },
+  { category:"F&B", market:"해외", name:"Pepsi", country:"USA", description:"글로벌 탄산음료 브랜드", instagram:"https://www.instagram.com/pepsi/", handle:"pepsi" },
+  { category:"F&B", market:"해외", name:"Starbucks", country:"USA", description:"글로벌 커피 체인 브랜드", instagram:"https://www.instagram.com/starbucks/", handle:"starbucks" },
+  { category:"F&B", market:"해외", name:"McDonald's", country:"USA", description:"글로벌 QSR 브랜드", instagram:"https://www.instagram.com/mcdonalds/", handle:"mcdonalds" },
+  { category:"F&B", market:"해외", name:"KFC", country:"USA", description:"글로벌 치킨 QSR 브랜드", instagram:"https://www.instagram.com/kfc/", handle:"kfc" },
+  { category:"F&B", market:"해외", name:"Oreo", country:"USA", description:"글로벌 스낵 브랜드", instagram:"https://www.instagram.com/oreo/", handle:"oreo" },
+  { category:"F&B", market:"해외", name:"Nutella", country:"Italy", description:"초코 스프레드 대표 브랜드", instagram:"https://www.instagram.com/nutella/", handle:"nutella" },
+  { category:"F&B", market:"해외", name:"Red Bull", country:"Austria", description:"에너지드링크 브랜드", instagram:"https://www.instagram.com/redbull/", handle:"redbull" },
+  { category:"F&B", market:"해외", name:"Heinz", country:"USA", description:"소스·가공식품 브랜드", instagram:"https://www.instagram.com/heinz/", handle:"heinz" },
+  { category:"F&B", market:"해외", name:"Chipotle", country:"USA", description:"패스트 캐주얼 F&B 브랜드", instagram:"https://www.instagram.com/chipotle/", handle:"chipotle" },
+  { category:"통신", market:"국내", name:"SK telecom", country:"Korea", description:"국내 이동통신 브랜드", instagram:"https://www.instagram.com/sktelecom/", handle:"sktelecom" },
+  { category:"통신", market:"국내", name:"KT", country:"Korea", description:"국내 통신·디지털 플랫폼 브랜드", instagram:"https://www.instagram.com/kt.corp/", handle:"kt.corp" },
+  { category:"통신", market:"국내", name:"LG U+", country:"Korea", description:"국내 이동통신 브랜드", instagram:"https://www.instagram.com/lguplus_/", handle:"lguplus_" },
+  { category:"통신", market:"국내", name:"SK broadband", country:"Korea", description:"유선통신·미디어 브랜드", instagram:"https://www.instagram.com/skbroadband/", handle:"skbroadband" },
+  { category:"통신", market:"국내", name:"KT Skylife", country:"Korea", description:"미디어·통신 결합 브랜드", instagram:"https://www.instagram.com/ktskylife/", handle:"ktskylife" },
+  { category:"통신", market:"국내", name:"Hello mobile", country:"Korea", description:"알뜰폰 브랜드", instagram:"https://www.instagram.com/lghellomobile/", handle:"lghellomobile" },
+  { category:"통신", market:"국내", name:"U+ 알뜰모바일", country:"Korea", description:"알뜰통신 브랜드", instagram:"https://www.instagram.com/uplusmvno.official/", handle:"uplusmvno.official" },
+  { category:"통신", market:"국내", name:"SK 7mobile", country:"Korea", description:"알뜰폰 운영 브랜드", instagram:"https://www.instagram.com/sk7mobile_official/", handle:"sk7mobile_official" },
+  { category:"통신", market:"국내", name:"KT M mobile", country:"Korea", description:"알뜰폰 브랜드", instagram:"https://www.instagram.com/ktmmobile_official/", handle:"ktmmobile_official" },
+  { category:"통신", market:"국내", name:"Wavve", country:"Korea", description:"통신사 연계 미디어 플랫폼", instagram:"https://www.instagram.com/wavve.official/", handle:"wavve.official" },
+  { category:"통신", market:"해외", name:"Verizon", country:"USA", description:"미국 대표 통신 브랜드", instagram:"https://www.instagram.com/verizon/", handle:"verizon" },
+  { category:"통신", market:"해외", name:"AT&T", country:"USA", description:"미국 통신·네트워크 브랜드", instagram:"https://www.instagram.com/att/", handle:"att" },
+  { category:"통신", market:"해외", name:"T-Mobile", country:"USA", description:"미국 이동통신 브랜드", instagram:"https://www.instagram.com/tmobile/", handle:"tmobile" },
+  { category:"통신", market:"해외", name:"Vodafone", country:"UK", description:"글로벌 통신 브랜드", instagram:"https://www.instagram.com/vodafoneuk/", handle:"vodafoneuk" },
+  { category:"통신", market:"해외", name:"Orange", country:"France", description:"유럽 통신 브랜드", instagram:"https://www.instagram.com/orange/", handle:"orange" },
+  { category:"통신", market:"해외", name:"O2", country:"UK", description:"영국 이동통신 브랜드", instagram:"https://www.instagram.com/o2uk/", handle:"o2uk" },
+  { category:"통신", market:"해외", name:"EE", country:"UK", description:"영국 모바일 네트워크 브랜드", instagram:"https://www.instagram.com/ee/", handle:"ee" },
+  { category:"통신", market:"해외", name:"Telstra", country:"Australia", description:"호주 대표 통신 브랜드", instagram:"https://www.instagram.com/telstra/", handle:"telstra" },
+  { category:"통신", market:"해외", name:"Singtel", country:"Singapore", description:"아시아 통신 브랜드", instagram:"https://www.instagram.com/singtel/", handle:"singtel" },
+  { category:"통신", market:"해외", name:"Telekom", country:"Germany", description:"독일 통신 브랜드", instagram:"https://www.instagram.com/deutschetelekom/", handle:"deutschetelekom" }
+];
+
+const categories = ["패션","뷰티","가전제품","F&B","통신"];
+let activeCategory = "all";
+let activeMarket = "all";
+let searchQuery = "";
+
+// Avatar with Clearbit logo fallback
+function avatarHTML(brand) {
+  const domain = brand.handle.replace(/[._]/g, '') + '.com';
+  // Use a color based on first char for placeholder
+  const colors = ['#c4a882','#7ab8e8','#a8c4a0','#c4a0b4','#b8c4a0'];
+  const color = colors[brand.name.charCodeAt(0) % colors.length];
+  const initial = brand.name[0].toUpperCase();
+  return `
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <img
+        class="avatar"
+        src="https://logo.clearbit.com/${brand.handle.replace(/[._@]/g,'')}.com"
+        alt="${brand.name}"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      <div class="avatar-placeholder" style="display:none;background:${color}22;color:${color}">${initial}</div>
+    </div>
+  `;
+}
+
+function cardHTML(brand) {
+  const marketClass = brand.market === '국내' ? 'domestic' : 'global';
+  return `
+    <div class="card">
+      <div class="card-profile">
+        ${avatarHTML(brand)}
+        <div class="card-name-area">
+          <div class="brand-name">${brand.name}</div>
+          <div class="brand-country">${brand.country}</div>
+        </div>
+      </div>
+      <div class="brand-desc">${brand.description}</div>
+      <div class="card-footer">
+        <span class="market-tag ${marketClass}">${brand.market}</span>
+        <a class="insta-btn" href="${brand.instagram}" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          열기
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function getFiltered() {
+  return brands.filter(b => {
+    const catOk = activeCategory === 'all' || b.category === activeCategory;
+    const mktOk = activeMarket === 'all' || b.market === activeMarket;
+    const q = searchQuery.toLowerCase();
+    const searchOk = !q || b.name.toLowerCase().includes(q) || b.description.includes(q) || b.country.toLowerCase().includes(q);
+    return catOk && mktOk && searchOk;
+  });
+}
+
+function render() {
+  const main = document.getElementById('main');
+  const filtered = getFiltered();
+  document.getElementById('totalCount').textContent = `${filtered.length} Brands`;
+
+  if (filtered.length === 0) {
+    main.innerHTML = `<div class="empty-state"><div class="emoji">🔍</div><p>검색 결과가 없습니다</p></div>`;
+    return;
+  }
+
+  // Group by category
+  const toShow = activeCategory === 'all' ? categories : [activeCategory];
+  let html = '';
+
+  toShow.forEach(cat => {
+    const catBrands = filtered.filter(b => b.category === cat);
+    if (!catBrands.length) return;
+
+    const toShowMarkets = activeMarket === 'all' ? ['국내','해외'] : [activeMarket];
+    let groupsHTML = '';
+
+    toShowMarkets.forEach(mkt => {
+      const mktBrands = catBrands.filter(b => b.market === mkt);
+      if (!mktBrands.length) return;
+      groupsHTML += `
+        <p class="group-label">${mkt} 브랜드</p>
+        <div class="card-grid">${mktBrands.map(cardHTML).join('')}</div>
+      `;
+    });
+
+    if (!groupsHTML) return;
+
+    html += `
+      <section class="category-section">
+        <div class="section-header">
+          <span class="section-title">${cat}</span>
+          <span class="section-count">${catBrands.length}개</span>
+        </div>
+        ${groupsHTML}
+      </section>
+    `;
+  });
+
+  main.innerHTML = html || `<div class="empty-state"><div class="emoji">🔍</div><p>검색 결과가 없습니다</p></div>`;
+}
+
+// Filter pills
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const type = pill.dataset.filterType;
+    const value = pill.dataset.value;
+
+    document.querySelectorAll(`.pill[data-filter-type="${type}"]`).forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+
+    if (type === 'category') activeCategory = value;
+    else activeMarket = value;
+
+    render();
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
